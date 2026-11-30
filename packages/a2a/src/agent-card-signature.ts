@@ -20,7 +20,7 @@
  * `packages/cheqd/src/agent-id/`, which were removed from there: agent cards are not specific to
  * any ledger or agent framework, and this package is where A2A trust binding lives. A Credo agent
  * signs through `signer` (its KMS key id) and verifies with `@a2a-js/sdk`'s
- * `verifyAgentCardSignature` plus `@cheqd/agent-identity`'s `createRetrievePublicKey`.
+ * `verifyAgentCardSignature` plus `@cheqd/agent-toolkit`'s `createRetrievePublicKey`.
  *
  * DRAFT — early exploration, not reviewed or stable. See the repository README.
  *

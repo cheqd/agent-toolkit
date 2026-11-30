@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 import pytest
 
-from cheqd_agent_identity.agent_card.retrieve_public_key import KeyResolutionError, create_retrieve_public_key
-from cheqd_agent_identity.did_cheqd.resolve import create_did_cheqd_resolver
+from cheqd_agent_toolkit.agent_card.retrieve_public_key import KeyResolutionError, create_retrieve_public_key
+from cheqd_agent_toolkit.did_cheqd.resolve import create_did_cheqd_resolver
 
 BASE = "https://resolver.test/1.0/identifiers"
 DID = "did:cheqd:testnet:0c3581f0-011f-4263-b1ca-15ad70d54ede"

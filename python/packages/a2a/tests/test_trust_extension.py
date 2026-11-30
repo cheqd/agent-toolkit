@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # Unit tests for verify_trust_extension/create_trust_extension_cache: fakes
 # resolve_did_document, manifest_cache and check_status directly rather than exercising
-# cheqd_agent_identity's own building blocks again (those are tested in packages/core).
-from cheqd_agent_identity.dlr.resolve_manifest import ResolveManifestFailed, ResolveManifestOk
-from cheqd_agent_identity.linkage.reciprocal_linkage import LinkageDidDocument
+# cheqd_agent_toolkit's own building blocks again (those are tested in packages/core).
+from cheqd_agent_toolkit.dlr.resolve_manifest import ResolveManifestFailed, ResolveManifestOk
+from cheqd_agent_toolkit.linkage.reciprocal_linkage import LinkageDidDocument
 
-from cheqd_agent_identity_a2a.trust_extension import (
+from cheqd_agent_toolkit_a2a.trust_extension import (
     TrustExtensionActivation,
     TrustExtensionDeps,
     create_trust_extension_cache,

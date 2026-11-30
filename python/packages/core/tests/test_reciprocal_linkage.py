@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-from cheqd_agent_identity.linkage.reciprocal_linkage import LinkageDidDocument, verify_reciprocal_linkage
+from cheqd_agent_toolkit.linkage.reciprocal_linkage import LinkageDidDocument, verify_reciprocal_linkage
 
 CHEQD = LinkageDidDocument(id="did:cheqd:testnet:abc", also_known_as=["did:web:agent.example"])
 WEB = LinkageDidDocument(id="did:web:agent.example", also_known_as=["did:cheqd:testnet:abc"])

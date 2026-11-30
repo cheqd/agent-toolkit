@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Tests for evaluate_line_items_max_flow, including the "complex" (ambiguous-match) path that
 # actually exercises the Dinic max-flow solver, not just the greedy degree-1 shortcut.
-from cheqd_agent_identity_ap2.max_flow import evaluate_line_items_max_flow
+from cheqd_agent_toolkit_ap2.max_flow import evaluate_line_items_max_flow
 
 
 def item(id_, title=None):

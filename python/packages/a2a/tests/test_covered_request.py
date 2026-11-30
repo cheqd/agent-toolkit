@@ -3,7 +3,7 @@
 # gate tests that are not ported here - see docs/design-decisions.md D12). These tests check
 # its own documented contract directly: strip PROOF_META_KEY and nothing else, drop
 # message.metadata entirely only if that empties it.
-from cheqd_agent_identity_a2a.covered_request import (
+from cheqd_agent_toolkit_a2a.covered_request import (
     PROOF_META_KEY,
     RESPONSE_PROOF_META_KEY,
     covered_request,

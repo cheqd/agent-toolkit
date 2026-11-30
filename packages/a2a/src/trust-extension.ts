@@ -1,7 +1,7 @@
 /**
  * The `https://cheqd.io/a2a/ext/trust/v1` extension's per-DID checks (spec §5.2 steps 5-7):
  * reciprocal `alsoKnownAs` linkage, DID-Linked Resource manifest resolution, and credential
- * status - composed from building blocks `@cheqd/agent-identity` already ships
+ * status - composed from building blocks `@cheqd/agent-toolkit` already ships
  * (`verifyReciprocalLinkage`, `createManifestCache`, `createCheqdStatusChecker`/
  * `verifyLedgerAnchoredStatus`), not reimplemented here.
  *
@@ -16,7 +16,7 @@ import {
 	type LinkageDidDocument,
 	type ManifestCache,
 	type ManifestKind,
-} from '@cheqd/agent-identity';
+} from '@cheqd/agent-toolkit';
 
 /**
  * The trust extension's activation params, per spec §5.1.

@@ -1,6 +1,6 @@
 /**
  * Persistent, per-mandate consumption tracking (WS5 decision 4/E). A single A2A proof's replay
- * window (60s, `@cheqd/agent-identity`'s `FileNonceCacheProvider`) is the wrong lifetime for an
+ * window (60s, `@cheqd/agent-toolkit`'s `FileNonceCacheProvider`) is the wrong lifetime for an
  * AP2 Open Mandate: the mandate itself can be presented across many A2A calls over its own much
  * longer validity window, so "has this mandate already authorised a payment" and "how much has
  * it spent so far" need their own store, not a reuse of the A2A proof nonce cache.

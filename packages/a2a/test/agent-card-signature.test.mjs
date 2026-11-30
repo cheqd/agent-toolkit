@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // signAgentCard, both key paths (in-process private JWK, external signer), verified by
-// @a2a-js/sdk's own verifyAgentCardSignature with @cheqd/agent-identity's DID key resolution.
+// @a2a-js/sdk's own verifyAgentCardSignature with @cheqd/agent-toolkit's DID key resolution.
 // Covers the scenarios of the agent-card tests that lived in the cheqd/credo-ts fork's
 // packages/cheqd (removed from there), plus the deactivated-DID rejection added to that fork's
 // verifier in credo-ts#50.
@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, sign as nodeSign } from 'node:crypto';
 import { verifyAgentCardSignature } from '@a2a-js/sdk';
-import { createDidCheqdResolver, createRetrievePublicKey } from '@cheqd/agent-identity';
+import { createDidCheqdResolver, createRetrievePublicKey } from '@cheqd/agent-toolkit';
 import { signAgentCard } from '../dist/index.js';
 
 const DID = 'did:cheqd:testnet:0c3581f0-011f-4263-b1ca-15ad70d54ede';

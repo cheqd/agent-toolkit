@@ -10,20 +10,20 @@ import pytest
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from cheqd_agent_identity_a2a.client import (
+from cheqd_agent_toolkit_a2a.client import (
     ProofInterceptor,
     ProofInterceptorOptions,
     ResponseProofVerificationError,
 )
-from cheqd_agent_identity_a2a.gate import (
+from cheqd_agent_toolkit_a2a.gate import (
     AgentIdentityGate,
     GateEnforcementError,
     ResponseProofOptions,
     TrustExtensionGate,
 )
-from cheqd_agent_identity_a2a.proof.response import ResponseProofIdentity
-from cheqd_agent_identity_a2a.proof.signer import ed25519_signer_from_jwk
-from cheqd_agent_identity_a2a.proof.verify import VerifyProofDeps
+from cheqd_agent_toolkit_a2a.proof.response import ResponseProofIdentity
+from cheqd_agent_toolkit_a2a.proof.signer import ed25519_signer_from_jwk
+from cheqd_agent_toolkit_a2a.proof.verify import VerifyProofDeps
 
 CLIENT_DID = "did:web:client.example"
 CLIENT_KID = f"{CLIENT_DID}#key-1"
@@ -303,14 +303,14 @@ async def test_trust_extension_failure_rejects_an_otherwise_verified_caller():
 
     class FailingCache:
         async def get(self, did, activation):
-            from cheqd_agent_identity_a2a.trust_extension import TrustExtensionFailed
+            from cheqd_agent_toolkit_a2a.trust_extension import TrustExtensionFailed
 
             return TrustExtensionFailed(reasons=("status_revoked",))
 
         def clear(self):
             pass
 
-    from cheqd_agent_identity_a2a.trust_extension import TrustExtensionActivation
+    from cheqd_agent_toolkit_a2a.trust_extension import TrustExtensionActivation
 
     gate = world.gate(
         trust_extension=TrustExtensionGate(cache=FailingCache(), activation=TrustExtensionActivation())

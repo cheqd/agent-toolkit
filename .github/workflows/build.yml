@@ -31,16 +31,16 @@ jobs:
           find . -name "*.tsbuildinfo" -not -path "*/node_modules/*" -delete
           npm run build
 
-      - name: Unit tests - @cheqd/agent-identity
+      - name: Unit tests - @cheqd/agent-toolkit
         run: node --test packages/core/test/*.test.mjs
 
-      - name: Unit tests - @cheqd/agent-identity-a2a
+      - name: Unit tests - @cheqd/agent-toolkit-a2a
         run: node --test packages/a2a/test/*.test.mjs
 
-      - name: Unit tests - @cheqd/agent-identity-ap2
+      - name: Unit tests - @cheqd/agent-toolkit-ap2
         run: node --test packages/ap2/test/*.test.mjs
 
-      - name: Smoke tests - @cheqd/agent-identity-a2a
+      - name: Smoke tests - @cheqd/agent-toolkit-a2a
         working-directory: packages/a2a
         run: |
           node smoke-test.mjs
@@ -49,7 +49,7 @@ jobs:
           node smoke-test-agent-card.mjs
           node smoke-test-trust-extension.mjs
 
-      - name: Sample - @cheqd/agent-identity-a2a
+      - name: Sample - @cheqd/agent-toolkit-a2a
         working-directory: packages/a2a
         run: node sample/run.mjs
 

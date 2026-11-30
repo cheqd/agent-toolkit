@@ -1,6 +1,6 @@
-// Runnable sample: the WS1 gate + CallInterceptor (`@cheqd/agent-identity-a2a`) composed with
+// Runnable sample: the WS1 gate + CallInterceptor (`@cheqd/agent-toolkit-a2a`) composed with
 // the DID-backed Agent Card key resolver and did:cheqd / status-list checks
-// (`@cheqd/agent-identity`), against a real `@a2a-js/sdk` client/server. See sample/README.md
+// (`@cheqd/agent-toolkit`), against a real `@a2a-js/sdk` client/server. See sample/README.md
 // for what is live against the public cheqd testnet and what is a labelled synthetic fixture.
 //
 // DRAFT — early exploration, not reviewed or stable. See the repository README.
@@ -39,7 +39,7 @@ import {
 	createCheqdStatusChecker,
 	createManifestCache,
 	FileNonceCacheProvider,
-} from '@cheqd/agent-identity';
+} from '@cheqd/agent-toolkit';
 
 // Persistent (file-backed) replay cache, shared by all three transport sections below - the WS1
 // "replay cache" deliverable. A fresh temp directory per run keeps the sample self-contained;

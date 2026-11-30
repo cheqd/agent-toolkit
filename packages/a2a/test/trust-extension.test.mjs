@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 // Unit tests for verifyTrustExtension/createTrustExtensionCache: fakes resolveDidDocument,
-// manifestCache and checkStatus directly rather than exercising @cheqd/agent-identity's own
+// manifestCache and checkStatus directly rather than exercising @cheqd/agent-toolkit's own
 // building blocks again (those are tested in packages/core).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { verifyTrustExtension, createTrustExtensionCache } from '../dist/index.js';
-import { createManifestCache } from '@cheqd/agent-identity';
+import { createManifestCache } from '@cheqd/agent-toolkit';
 
 const CANONICAL = 'did:web:server.example';
 const ANCHORED = 'did:cheqd:testnet:0c3581f0-011f-4263-b1ca-15ad70d54ede';
@@ -170,7 +170,7 @@ test('the cache is bounded: distinct canonicalDids beyond maxEntries evict the o
 
 // Every test above exercises exactly one check with a faked dependency - never reciprocal
 // linkage, manifest resolution and status all declared together, and never against the real
-// @cheqd/agent-identity building blocks (verifyReciprocalLinkage, createManifestCache's real
+// @cheqd/agent-toolkit building blocks (verifyReciprocalLinkage, createManifestCache's real
 // resolveManifest) rather than a mock standing in for them. This closes that gap: `did`
 // discovery - linkage, a real checksummed DID-Linked Resource manifest, and status - run as one
 // real flow, only the HTTP resolver and status checker faked (the two genuinely
@@ -211,7 +211,7 @@ test('a full discovery flow - real linkage check, real manifest resolution, stat
 		return { status: 404, body: new Uint8Array() };
 	};
 
-	// The real manifest cache/resolver from @cheqd/agent-identity, not a mock standing in for it.
+	// The real manifest cache/resolver from @cheqd/agent-toolkit, not a mock standing in for it.
 	const manifestCache = createManifestCache({
 		resolvers: [resolverBase],
 		fetch: fetchManifest,

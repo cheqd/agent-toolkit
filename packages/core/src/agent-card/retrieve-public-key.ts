@@ -193,7 +193,7 @@ async function readBoundedText(response: Response, maxBytes: number): Promise<st
 }
 
 /** Exported for reuse by other modules that already hold a resolved DID document and a `kid`
- * (e.g. `@cheqd/agent-identity-ap2`'s generic DataIntegrityProof verifier) - avoids re-deriving
+ * (e.g. `@cheqd/agent-toolkit-ap2`'s generic DataIntegrityProof verifier) - avoids re-deriving
  * the same publicKeyJwk/Multibase/Base58 dispatch logic a second time. */
 export function keyFromDocument(document: MinimalDidDocument, kid: string): PublicKeyJwk {
 	if (document.deactivated === true) fail('did_deactivated');

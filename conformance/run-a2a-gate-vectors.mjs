@@ -1,6 +1,6 @@
 // The Node/TypeScript runner for conformance/vectors/a2a-gate.json (v1/spec.md §8's minimum
 // negative-vector set, plus VEC-A2A-GATE-1/RESP-1). Exercises the REAL gate
-// (@cheqd/agent-identity-a2a) over real HTTP with real Ed25519 proofs - tampering happens on
+// (@cheqd/agent-toolkit-a2a) over real HTTP with real Ed25519 proofs - tampering happens on
 // the wire, after signing, exactly as an attacker would have to. Run after `npm run build`.
 //
 // SPDX-License-Identifier: Apache-2.0
@@ -21,7 +21,7 @@ import {
 	createProofInterceptor,
 	coveredRequest,
 	createTrustExtensionCache,
-} from '@cheqd/agent-identity-a2a';
+} from '@cheqd/agent-toolkit-a2a';
 
 const vectors = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'vectors', 'a2a-gate.json'), 'utf8'));
 const results = [];

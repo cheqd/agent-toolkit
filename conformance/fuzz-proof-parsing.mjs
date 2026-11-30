@@ -8,9 +8,9 @@
 // Run after `npm run build`: node conformance/fuzz-proof-parsing.mjs
 //
 // SPDX-License-Identifier: Apache-2.0
-import { coveredRequest, createVerifyingUserBuilder, createVerifyingGrpcUserBuilder } from '@cheqd/agent-identity-a2a';
-import { CheckoutMandateChain, verifyOpenPaymentMandatePresentation, verifyTransactionDataBinding } from '@cheqd/agent-identity-ap2';
-import { verifyEddsaJcs2022, createCheqdStatusChecker } from '@cheqd/agent-identity';
+import { coveredRequest, createVerifyingUserBuilder, createVerifyingGrpcUserBuilder } from '@cheqd/agent-toolkit-a2a';
+import { CheckoutMandateChain, verifyOpenPaymentMandatePresentation, verifyTransactionDataBinding } from '@cheqd/agent-toolkit-ap2';
+import { verifyEddsaJcs2022, createCheqdStatusChecker } from '@cheqd/agent-toolkit';
 
 const SEED = Number(process.env.FUZZ_SEED ?? new Date().toISOString().slice(0, 10).replaceAll('-', ''));
 const ITERATIONS = Number(process.env.FUZZ_ITERATIONS ?? 300);

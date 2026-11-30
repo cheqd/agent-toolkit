@@ -13,7 +13,7 @@ existing one).
 
 Vectors are authored as language-neutral JSON (id + description); each language runner
 implements every id exactly once. **`run-a2a-gate-vectors.mjs`** is the Node/TypeScript runner:
-it exercises the real `@cheqd/agent-identity-a2a` gate over real HTTP with real Ed25519 proofs —
+it exercises the real `@cheqd/agent-toolkit-a2a` gate over real HTTP with real Ed25519 proofs —
 tampering happens on the wire, after signing, the way an attacker would actually have to do it,
 not by calling internal functions directly. Run after `npm run build`:
 

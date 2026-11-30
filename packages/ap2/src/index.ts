@@ -1,5 +1,5 @@
 /**
- * @cheqd/agent-identity-ap2 — AP2 (Agent Payments Protocol) open-mandate verification: cnf key
+ * @cheqd/agent-toolkit-ap2 — AP2 (Agent Payments Protocol) open-mandate verification: cnf key
  * continuity, an authorised-secondary-payment-key tier, the full open/closed mandate constraint
  * chain (payment + checkout), and per-mandate consumption tracking.
  *

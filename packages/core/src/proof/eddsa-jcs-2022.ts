@@ -5,7 +5,7 @@
  * without `proof`, each JCS-canonicalized and SHA-256 hashed; Ed25519 over the concatenation;
  * `proofValue` base58btc multibase) and the one `cheqd/did-provider-cheqd#658`'s `signEddsaJcs2022`
  * produces - but generalised to any document carrying a `proof`, not status lists specifically.
- * Reused by `@cheqd/agent-identity-ap2`'s Agent Payment Key Credential verification, so that
+ * Reused by `@cheqd/agent-toolkit-ap2`'s Agent Payment Key Credential verification, so that
  * module does not reimplement this construction a second time.
  *
  * SPDX-License-Identifier: Apache-2.0

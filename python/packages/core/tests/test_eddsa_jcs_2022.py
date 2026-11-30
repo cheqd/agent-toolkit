@@ -9,8 +9,8 @@ from typing import Optional
 import rfc8785
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from cheqd_agent_identity.agent_card.retrieve_public_key import MinimalDidDocument, MinimalVerificationMethod
-from cheqd_agent_identity.proof.eddsa_jcs_2022 import VerifyEddsaJcs2022Options, verify_eddsa_jcs_2022
+from cheqd_agent_toolkit.agent_card.retrieve_public_key import MinimalDidDocument, MinimalVerificationMethod
+from cheqd_agent_toolkit.proof.eddsa_jcs_2022 import VerifyEddsaJcs2022Options, verify_eddsa_jcs_2022
 
 DID = "did:web:issuer.example"
 KID = f"{DID}#key-1"

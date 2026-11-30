@@ -34,10 +34,10 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from google.protobuf.json_format import MessageToDict, ParseDict
 
 from a2a.types import SendMessageRequest
-from cheqd_agent_identity_a2a.client import ProofInterceptor, ProofInterceptorOptions
-from cheqd_agent_identity_a2a.gate import verify_caller
-from cheqd_agent_identity_a2a.proof.signer import ed25519_signer_from_jwk
-from cheqd_agent_identity_a2a.proof.verify import VerifyProofDeps
+from cheqd_agent_toolkit_a2a.client import ProofInterceptor, ProofInterceptorOptions
+from cheqd_agent_toolkit_a2a.gate import verify_caller
+from cheqd_agent_toolkit_a2a.proof.signer import ed25519_signer_from_jwk
+from cheqd_agent_toolkit_a2a.proof.verify import VerifyProofDeps
 
 CLIENT_DID = "did:web:client.example"
 CLIENT_KID = f"{CLIENT_DID}#key-1"

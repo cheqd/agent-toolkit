@@ -7,7 +7,7 @@ import json
 from base64 import urlsafe_b64encode
 from datetime import datetime, timezone
 
-from cheqd_agent_identity.status.ledger_anchored import (
+from cheqd_agent_toolkit.status.ledger_anchored import (
     LedgerAnchoredStatusOptions,
     StatusEntry,
     StatusListPrimitives,

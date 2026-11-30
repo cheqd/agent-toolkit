@@ -9,7 +9,7 @@ client/server. Six sections, run in order:
 1. **JSON-RPC transport** — real client, real Express server, a proofed `SendMessage` round
    trip through the reusable gate (`createVerifyingUserBuilder` + `withAgentIdentity`) and
    interceptor (`createProofInterceptor`). Replay protection is `FileNonceCacheProvider`
-   (`@cheqd/agent-identity`), a persistent, file-backed replay cache — not the SDK's dev-only
+   (`@cheqd/agent-toolkit`), a persistent, file-backed replay cache — not the SDK's dev-only
    in-memory ones — shared by sections 1-3 over one temp directory for the run.
 2. **REST transport** — the same gate, no new code (`restHandler`'s method-from-route
    convention).

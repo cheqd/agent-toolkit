@@ -7,7 +7,7 @@ import json
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from cheqd_agent_identity_a2a.proof.response import (
+from cheqd_agent_toolkit_a2a.proof.response import (
     CanonicalRequest,
     CanonicalResponse,
     ResponseProofIdentity,

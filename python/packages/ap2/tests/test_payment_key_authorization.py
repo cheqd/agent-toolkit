@@ -10,9 +10,9 @@ from datetime import datetime, timezone
 import rfc8785
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from cheqd_agent_identity.agent_card.retrieve_public_key import MinimalDidDocument, MinimalVerificationMethod
-from cheqd_agent_identity_ap2.cnf_fusion import verify_cnf_continuity
-from cheqd_agent_identity_ap2.payment_key_authorization import (
+from cheqd_agent_toolkit.agent_card.retrieve_public_key import MinimalDidDocument, MinimalVerificationMethod
+from cheqd_agent_toolkit_ap2.cnf_fusion import verify_cnf_continuity
+from cheqd_agent_toolkit_ap2.payment_key_authorization import (
     AGENT_PAYMENT_KEY_CREDENTIAL_TYPE,
     AgentPaymentKeyCredential,
     AgentPaymentKeyCredentialStatus,

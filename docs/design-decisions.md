@@ -115,7 +115,7 @@ establish "this proof and this token name the same key."
 
 **Decision.** `packages/ap2/src/cnf-fusion.ts` reuses the identical RFC 7638 thumbprint
 comparison, but operates on whichever already-resolved agent key JWK the caller supplies — it
-does not reach into `@cheqd/agent-identity-a2a`'s gate internals.
+does not reach into `@cheqd/agent-toolkit-a2a`'s gate internals.
 
 **Why.** One notion of "same key" shared across A2A and AP2, without coupling the two packages'
 internals together.
@@ -223,7 +223,7 @@ This is documented in the module's own comment because it is easy to misread as 
 
 ## D10. Scoping the Python port against `@kya-os/mcp`
 
-**Context.** `python/packages/core` ports `@cheqd/agent-identity`. Two of its nine TypeScript
+**Context.** `python/packages/core` ports `@cheqd/agent-toolkit`. Two of its nine TypeScript
 modules — `status/status-list-resolver.ts` and `status/eddsa-jcs-status.ts` — exist only to
 adapt this package's own logic to `@kya-os/mcp`'s provider seams (`StatusListResolver`,
 `BitstringRevocationChecker`, `NonceCacheProvider`). No Python package published anywhere
@@ -304,7 +304,7 @@ closest Python equivalent. Verified empirically against two real defects in that
    own default path (reproduced directly: `jwt.exceptions`-equivalent `InvalidJWSSignature:
    "alg" mismatch, requested "ES256", found "EdDSA"`).
 
-**Decision.** `python/packages/ap2/src/cheqd_agent_identity_ap2/sd_jwt_presentation.py`
+**Decision.** `python/packages/ap2/src/cheqd_agent_toolkit_ap2/sd_jwt_presentation.py`
 subclasses `SDJWTVerifier` (`_AlgPinnedVerifier`) to pass each signer's own algorithm, derived
 from its JWK's `kty` (matching this programme's existing EdDSA/ES256 allow-list), and adds its
 own `exp`/`iat`/skew check after the library's verification succeeds - the same shape
@@ -384,7 +384,7 @@ readable (`node_modules/@kya-os/mcp/dist/card/proof/*.js`), and the profile itse
 construction - reimplementing it from that source is porting a specification, not
 reverse-engineering a product.
 
-**Decision.** `python/packages/a2a/src/cheqd_agent_identity_a2a/proof/` ports
+**Decision.** `python/packages/a2a/src/cheqd_agent_toolkit_a2a/proof/` ports
 `canonical.ts`, `types.ts`, `signer.ts`, `build.ts` and `verify.ts` faithfully - every
 fail-closed check in `verify_card_proof` (kid/did binding, DID-membership RFC 7638
 thumbprint proof, audience, request-hash, replay via the atomic nonce seam, the
@@ -458,7 +458,7 @@ larger surface than the two call sites actually use: `ProofVerifier` alone has
 never touches (it reads `RESPONSE_PROOF_META_KEY` directly, never through MCP's `_meta`
 namespace).
 
-**Decision.** `python/packages/a2a/src/cheqd_agent_identity_a2a/proof/response.py` ports only
+**Decision.** `python/packages/a2a/src/cheqd_agent_toolkit_a2a/proof/response.py` ports only
 what `gate.py` and `client.py` (D15) actually call: `compute_canonical_hashes`,
 `build_proof_jws_payload`, proof generation (full Ed25519 JWS, not detached), and the
 verification pipeline's signer-binding, timestamp-skew, signature, content-binding and
@@ -758,7 +758,7 @@ agreement - re-run both directions by hand first.
 
 **Context.** `packages/a2a/test/trust-extension.test.mjs` tested `verifyTrustExtension`'s three
 checks (reciprocal `alsoKnownAs` linkage, DID-Linked Resource manifest resolution, status) only
-one at a time, each against a hand-rolled fake standing in for `@cheqd/agent-identity`'s own
+one at a time, each against a hand-rolled fake standing in for `@cheqd/agent-toolkit`'s own
 `resolveDidDocument`/`manifestCache` - by the file's own top comment, deliberately, so as not to
 re-test `packages/core`'s building blocks. That left a real gap open: no test ever declared all
 three checks together, the way a real deployment's Agent Card activation would, and none used
@@ -766,7 +766,7 @@ the real `createManifestCache`/`resolveManifest` - only a fake `manifestCache.ge
 answered `{ ok: true }` or `{ ok: false }` outright, never actually resolving or checksumming
 anything.
 
-**What was added.** Two tests, using the real `createManifestCache` from `@cheqd/agent-identity`
+**What was added.** Two tests, using the real `createManifestCache` from `@cheqd/agent-toolkit`
 (not a mock) alongside a real reciprocal-linkage-shaped DID document fixture, with all three
 activation parameters (`anchoredDid`, `trustConfigRef`, `statusCheck: 'required'`) declared at
 once: one confirms the whole composed flow passes when linkage, a real checksummed manifest
@@ -786,7 +786,7 @@ discovery end to end ... was not tested" - now covered as a single composed flow
 building blocks, short of a live network call against cheqd testnet infrastructure (still not
 done; tracked separately).
 
-**Revisit-if:** `@cheqd/agent-identity`'s `createManifestCache`/`resolveManifest` signature
+**Revisit-if:** `@cheqd/agent-toolkit`'s `createManifestCache`/`resolveManifest` signature
 changes - this test wires them in directly, not through a mock, so it breaks loudly rather than
 silently going stale.
 

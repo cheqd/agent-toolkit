@@ -1,4 +1,4 @@
-# @cheqd/agent-identity
+# @cheqd/agent-toolkit
 
 > **DRAFT — early exploration, not reviewed or stable.** The public API may change completely. Do not depend on it.
 
@@ -50,7 +50,7 @@ Shared identity core. See the [repository README](../../README.md) for how the p
 - `src/proof/eddsa-jcs-2022.ts` — `verifyEddsaJcs2022`: a generic `DataIntegrityProof`/
   `eddsa-jcs-2022` verifier for an arbitrary document (not status-list-specific), the same W3C
   Data Integrity construction `@kya-os/mcp/card`'s status-list verifier checks, generalised.
-  Used by `@cheqd/agent-identity-ap2`'s Agent Payment Key Credential verification, so that
+  Used by `@cheqd/agent-toolkit-ap2`'s Agent Payment Key Credential verification, so that
   construction is implemented once, not twice.
 
 ## License

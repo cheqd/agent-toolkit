@@ -5,8 +5,8 @@ import base64
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from cheqd_agent_identity_ap2.cnf_fusion import verify_cnf_continuity, verify_same_key_continuity
-from cheqd_agent_identity_ap2.payment_key_authorization import PaymentKeyAuthorizationDeps
+from cheqd_agent_toolkit_ap2.cnf_fusion import verify_cnf_continuity, verify_same_key_continuity
+from cheqd_agent_toolkit_ap2.payment_key_authorization import PaymentKeyAuthorizationDeps
 
 
 def new_jwk() -> dict:

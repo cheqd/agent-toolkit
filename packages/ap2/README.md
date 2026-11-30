@@ -1,4 +1,4 @@
-# @cheqd/agent-identity-ap2
+# @cheqd/agent-toolkit-ap2
 
 > **DRAFT — early exploration, not reviewed or stable.** The public API may change completely.
 > Do not depend on it.
@@ -34,10 +34,10 @@ packages relate.
 - `src/cnf-fusion.ts` — WS5 decision 1: `thumbprint(mandate.cnf.jwk) == thumbprint(resolve(kid))`,
   the same RFC 7638 comparison the A2A proof binding already uses (spec §4.6 step 8), so AP2 and
   A2A share one notion of "the same key" without this package reaching into
-  `@cheqd/agent-identity-a2a`'s gate internals.
+  `@cheqd/agent-toolkit-a2a`'s gate internals.
 - `src/payment-key-authorization.ts` — WS5 decision 2: the authorised-secondary-key path, as a
   short-lived Agent Payment Key Credential self-issued by the agent's primary key, reusing
-  `@cheqd/agent-identity`'s generic `verifyEddsaJcs2022` proof verifier and status/revocation
+  `@cheqd/agent-toolkit`'s generic `verifyEddsaJcs2022` proof verifier and status/revocation
   machinery rather than needing an on-chain DID-document write to rotate.
 - `src/mandate-consumption-store.ts` — WS5 decision 4: persistent per-mandate consumption
   tracking (`MandateContext`: `total_amount`/`total_uses`/`last_used_date`, for `budget`/
