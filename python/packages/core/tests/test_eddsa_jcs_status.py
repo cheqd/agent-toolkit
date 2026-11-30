@@ -12,12 +12,12 @@ from datetime import datetime, timezone
 import rfc8785
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from cheqd_agent_identity.agent_card.retrieve_public_key import MinimalDidDocument, MinimalVerificationMethod
-from cheqd_agent_identity.status.eddsa_jcs_status import (
+from cheqd_agent_toolkit.agent_card.retrieve_public_key import MinimalDidDocument, MinimalVerificationMethod
+from cheqd_agent_toolkit.status.eddsa_jcs_status import (
     CheqdStatusCheckerOptions,
     create_cheqd_status_checker,
 )
-from cheqd_agent_identity.status.ledger_anchored import StatusEntry
+from cheqd_agent_toolkit.status.ledger_anchored import StatusEntry
 
 DID = "did:cheqd:testnet:issuer"
 KID = f"{DID}#key-1"

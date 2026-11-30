@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 import asyncio
 
-from cheqd_agent_identity.replay.file_nonce_cache import FileNonceCacheProvider
+from cheqd_agent_toolkit.replay.file_nonce_cache import FileNonceCacheProvider
 
 
 async def test_consume_returns_true_the_first_time_and_false_on_replay(tmp_path):

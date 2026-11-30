@@ -11,15 +11,15 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from google.protobuf.json_format import MessageToDict, ParseDict
 
 from a2a.types import Message, SendMessageRequest, Task
-from cheqd_agent_identity_a2a.client import ProofInterceptor, ProofInterceptorOptions
-from cheqd_agent_identity_a2a.covered_request import covered_request
-from cheqd_agent_identity_a2a.gate import AgentIdentityGate, GateEnforcementError, ResponseProofOptions
-from cheqd_agent_identity_a2a.proof.build import BuildProofContext, build_card_proof
-from cheqd_agent_identity_a2a.proof.canonical import CoveredRequest
-from cheqd_agent_identity_a2a.proof.response import ResponseProofIdentity
-from cheqd_agent_identity_a2a.proof.signer import ed25519_signer_from_jwk
-from cheqd_agent_identity_a2a.proof.verify import VerifyProofDeps
-from cheqd_agent_identity_a2a.proto_bridge import (
+from cheqd_agent_toolkit_a2a.client import ProofInterceptor, ProofInterceptorOptions
+from cheqd_agent_toolkit_a2a.covered_request import covered_request
+from cheqd_agent_toolkit_a2a.gate import AgentIdentityGate, GateEnforcementError, ResponseProofOptions
+from cheqd_agent_toolkit_a2a.proof.build import BuildProofContext, build_card_proof
+from cheqd_agent_toolkit_a2a.proof.canonical import CoveredRequest
+from cheqd_agent_toolkit_a2a.proof.response import ResponseProofIdentity
+from cheqd_agent_toolkit_a2a.proof.signer import ed25519_signer_from_jwk
+from cheqd_agent_toolkit_a2a.proof.verify import VerifyProofDeps
+from cheqd_agent_toolkit_a2a.proto_bridge import (
     result_dict_to_proto,
     send_message_request_to_params,
     wrap_on_message_send,

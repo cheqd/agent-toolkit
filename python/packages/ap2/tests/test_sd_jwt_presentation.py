@@ -21,7 +21,7 @@ from jwcrypto.jwk import JWK
 from jwcrypto.jws import JWS
 from sd_jwt.issuer import SDJWTIssuer
 
-from cheqd_agent_identity_ap2.sd_jwt_presentation import (
+from cheqd_agent_toolkit_ap2.sd_jwt_presentation import (
     transaction_data_hash,
     verify_open_checkout_mandate_presentation,
     verify_open_payment_mandate_presentation,

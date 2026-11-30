@@ -3,7 +3,7 @@
  * The same RFC 7638 thumbprint already used throughout this programme for the A2A proof's own
  * `cnf.jkt` fusion (spec §4.6 step 8) - this module compares the Open Mandate's `cnf.jwk`
  * against whichever agent key the caller resolved, so AP2's key continuity and A2A's share one
- * notion of "the same key", without this package reaching into `@cheqd/agent-identity-a2a`'s
+ * notion of "the same key", without this package reaching into `@cheqd/agent-toolkit-a2a`'s
  * gate internals to get it.
  *
  * SPDX-License-Identifier: Apache-2.0

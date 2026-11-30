@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Tests verifyAgentPaymentKeyCredential and, via it, verifyCnfContinuity's authorised-secondary-
 // key tier, against a REAL DataIntegrityProof/eddsa-jcs-2022-signed credential (same
-// construction @cheqd/agent-identity's core eddsa-jcs-2022.ts verifies - signed here by hand,
+// construction @cheqd/agent-toolkit's core eddsa-jcs-2022.ts verifies - signed here by hand,
 // following status-list-proof.js's algorithm, since core only ships a verifier, not a signer).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

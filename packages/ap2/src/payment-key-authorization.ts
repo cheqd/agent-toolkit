@@ -3,7 +3,7 @@
  * Credential", a short-lived VC issued and signed by the agent's PRIMARY key, naming a
  * DIFFERENT key as authorised for payments. This is deliberately NOT the DID-document
  * verification-method path - a VC reuses this programme's existing status-list/revocation
- * machinery directly (`@cheqd/agent-identity`'s `createCheqdStatusChecker`/
+ * machinery directly (`@cheqd/agent-toolkit`'s `createCheqdStatusChecker`/
  * `verifyLedgerAnchoredStatus`) instead of needing an on-chain write to rotate.
  *
  * Trust tier (decision A): spec §4.6 step 8's `L3`/`L3-minus` assumes the SAME key signs the A2A
@@ -15,7 +15,7 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  */
-import { verifyEddsaJcs2022, type MinimalDidDocument } from '@cheqd/agent-identity';
+import { verifyEddsaJcs2022, type MinimalDidDocument } from '@cheqd/agent-toolkit';
 
 export const AGENT_PAYMENT_KEY_CREDENTIAL_TYPE = 'AgentPaymentKeyCredential';
 

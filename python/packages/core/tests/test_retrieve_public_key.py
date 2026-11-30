@@ -11,7 +11,7 @@ import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
-from cheqd_agent_identity.agent_card.retrieve_public_key import (
+from cheqd_agent_toolkit.agent_card.retrieve_public_key import (
     KeyResolutionError,
     MinimalDidDocument,
     MinimalVerificationMethod,
@@ -485,7 +485,7 @@ async def test_the_default_did_web_fetch_does_not_follow_a_redirect_to_a_differe
         # directly against the plain-HTTP local server by monkeypatching nothing - instead we call
         # the module's own default-fetch-producing factory against an http:// URL directly, which
         # exercises the exact same httpx.AsyncClient() construction `_default_fetch_did_web` uses.
-        from cheqd_agent_identity.agent_card.retrieve_public_key import _default_fetch_did_web
+        from cheqd_agent_toolkit.agent_card.retrieve_public_key import _default_fetch_did_web
 
         fetch = _default_fetch_did_web(1_000_000)
         response = await fetch(f"http://127.0.0.1:{origin.port}/.well-known/did.json")

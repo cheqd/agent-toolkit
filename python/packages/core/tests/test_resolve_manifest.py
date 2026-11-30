@@ -3,7 +3,7 @@ import hashlib
 import json
 from datetime import datetime, timezone
 
-from cheqd_agent_identity.dlr.resolve_manifest import (
+from cheqd_agent_toolkit.dlr.resolve_manifest import (
     ManifestCacheOptions,
     ManifestPrimitives,
     ManifestResolverResponse,

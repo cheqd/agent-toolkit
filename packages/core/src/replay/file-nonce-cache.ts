@@ -18,7 +18,7 @@
  * expiry and then replacing the file is two steps, so two callers can both observe "expired" at
  * the same moment. `consume()` therefore serializes its ENTIRE body - including the initial
  * exclusive-create attempt - through an in-process queue keyed by `(agentDid, nonce)` (the same
- * `enqueue`-per-key pattern `@cheqd/agent-identity-ap2`'s `mandate-consumption-store.ts` uses for
+ * `enqueue`-per-key pattern `@cheqd/agent-toolkit-ap2`'s `mandate-consumption-store.ts` uses for
  * `recordUse`): at most one `consume()` call for a given key runs its body at a time WITHIN this
  * process. That closes the race for every caller sharing this `FileNonceCacheProvider` instance,
  * which is what the two concurrency scenarios that matter in practice - multiple in-flight

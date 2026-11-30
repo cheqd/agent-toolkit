@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from cheqd_agent_identity_ap2.constraints import (
+from cheqd_agent_toolkit_ap2.constraints import (
     check_checkout_constraints,
     check_payment_constraints,
     merchant_matches,

@@ -1,4 +1,4 @@
-// Smoke test: @cheqd/agent-identity's createRetrievePublicKey wired into @a2a-js/sdk's real
+// Smoke test: @cheqd/agent-toolkit's createRetrievePublicKey wired into @a2a-js/sdk's real
 // verifyAgentCardSignature/generateAgentCardSignature - the same scenarios as
 // evidence/spikes/spike-card-signature.mjs, now against the production resolver instead of an
 // inline stub, over both did:key (pure computation) and did:web (a fake fetch, no network).

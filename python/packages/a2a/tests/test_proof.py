@@ -14,22 +14,22 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
 
-from cheqd_agent_identity_a2a.covered_request import covered_request
-from cheqd_agent_identity_a2a.proof.build import BuildProofContext, build_card_proof
-from cheqd_agent_identity_a2a.proof.canonical import (
+from cheqd_agent_toolkit_a2a.covered_request import covered_request
+from cheqd_agent_toolkit_a2a.proof.build import BuildProofContext, build_card_proof
+from cheqd_agent_toolkit_a2a.proof.canonical import (
     CoveredRequest,
     canonical_payload_bytes,
     compute_request_hash,
 )
-from cheqd_agent_identity_a2a.proof.signer import ed25519_signer_from_jwk
-from cheqd_agent_identity_a2a.proof.small_order import is_small_order_ed25519_key
-from cheqd_agent_identity_a2a.proof.types import (
+from cheqd_agent_toolkit_a2a.proof.signer import ed25519_signer_from_jwk
+from cheqd_agent_toolkit_a2a.proof.small_order import is_small_order_ed25519_key
+from cheqd_agent_toolkit_a2a.proof.types import (
     KYA_OS_CARD_PROOF_META_KEY,
     PROOF_PROFILE_V1,
     CardProofMeta,
     parse_card_proof_meta,
 )
-from cheqd_agent_identity_a2a.proof.verify import VerifyProofDeps, verify_card_proof
+from cheqd_agent_toolkit_a2a.proof.verify import VerifyProofDeps, verify_card_proof
 
 
 def _b64url(data: bytes) -> str:
@@ -349,7 +349,7 @@ def es256_private_jwk() -> tuple[dict, dict]:
 
 
 async def test_es256_signer_from_jwk_mints_a_proof_that_verifies():
-    from cheqd_agent_identity_a2a.proof.signer import es256_signer_from_jwk
+    from cheqd_agent_toolkit_a2a.proof.signer import es256_signer_from_jwk
 
     private_jwk, public_jwk = es256_private_jwk()
     signer = es256_signer_from_jwk(did=DID, kid=KID, private_jwk=private_jwk)
@@ -365,7 +365,7 @@ async def test_es256_signer_from_jwk_mints_a_proof_that_verifies():
 
 
 async def test_a_signer_with_sign_raw_attaches_a_verifiable_http_sig():
-    from cheqd_agent_identity_a2a.proof.http_sig import verify_http_signature
+    from cheqd_agent_toolkit_a2a.proof.http_sig import verify_http_signature
 
     private_jwk, public_jwk = ed25519_private_jwk_dict()
     signer = ed25519_signer_from_jwk(did=DID, kid=KID, private_jwk=private_jwk)
@@ -378,7 +378,7 @@ async def test_a_signer_with_sign_raw_attaches_a_verifiable_http_sig():
     result = await verify_card_proof(proof, req, basic_deps(public_jwk))
     assert result.ok is True
 
-    from cheqd_agent_identity_a2a.proof.types import CardProofCnf, CardProofMeta
+    from cheqd_agent_toolkit_a2a.proof.types import CardProofCnf, CardProofMeta
 
     meta = CardProofMeta(
         prf=proof["prf"],
@@ -398,8 +398,8 @@ async def test_a_signer_with_sign_raw_attaches_a_verifiable_http_sig():
 
 
 async def test_http_sig_is_rejected_against_a_tampered_covered_field():
-    from cheqd_agent_identity_a2a.proof.http_sig import verify_http_signature
-    from cheqd_agent_identity_a2a.proof.types import CardProofCnf, CardProofMeta
+    from cheqd_agent_toolkit_a2a.proof.http_sig import verify_http_signature
+    from cheqd_agent_toolkit_a2a.proof.types import CardProofCnf, CardProofMeta
 
     private_jwk, public_jwk = ed25519_private_jwk_dict()
     signer = ed25519_signer_from_jwk(did=DID, kid=KID, private_jwk=private_jwk)
@@ -519,7 +519,7 @@ async def test_a_hanging_nonce_cache_is_bounded_by_dependency_timeout_ms():
 
 
 async def test_an_invalid_dependency_timeout_ms_raises_a_type_error_at_verify_time():
-    from cheqd_agent_identity_a2a.proof.verify import DependencyTimeoutOptionError
+    from cheqd_agent_toolkit_a2a.proof.verify import DependencyTimeoutOptionError
 
     req = req_for()
     proof, public_jwk = await mint(req)

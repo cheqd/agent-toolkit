@@ -4,8 +4,8 @@
 import base64
 import gzip
 
-from cheqd_agent_identity.status.ledger_anchored import StatusEntry
-from cheqd_agent_identity.status.revocation import create_revocation_checker, evaluate_revocation_chain
+from cheqd_agent_toolkit.status.ledger_anchored import StatusEntry
+from cheqd_agent_toolkit.status.revocation import create_revocation_checker, evaluate_revocation_chain
 
 
 def _encode(bits: bytes) -> str:
@@ -152,7 +152,7 @@ async def test_evaluate_revocation_chain_on_an_empty_chain_is_ok_but_not_fresh()
 
 
 async def test_evaluate_revocation_chain_short_circuits_on_the_first_revoked_hop():
-    from cheqd_agent_identity.status.revocation import RevocationVerdict
+    from cheqd_agent_toolkit.status.revocation import RevocationVerdict
 
     calls = []
 
@@ -173,7 +173,7 @@ async def test_evaluate_revocation_chain_short_circuits_on_the_first_revoked_hop
 
 
 async def test_evaluate_revocation_chain_threads_each_hops_own_credential_issuer():
-    from cheqd_agent_identity.status.revocation import RevocationChainEntry, RevocationVerdict
+    from cheqd_agent_toolkit.status.revocation import RevocationChainEntry, RevocationVerdict
 
     seen_issuers = []
 

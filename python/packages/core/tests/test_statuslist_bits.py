@@ -8,7 +8,7 @@ import resource
 
 import pytest
 
-from cheqd_agent_identity.status.statuslist_bits import (
+from cheqd_agent_toolkit.status.statuslist_bits import (
     MAX_STATUS_LIST_BYTES,
     _default_decompress,
     assert_status_purpose,

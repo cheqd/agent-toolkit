@@ -1,4 +1,4 @@
-# @cheqd/agent-identity-a2a
+# @cheqd/agent-toolkit-a2a
 
 > **DRAFT — early exploration, not reviewed or stable.** The public API is not designed and may
 > change completely. Do not depend on it. See
@@ -22,7 +22,7 @@ A2A binding: a request/response proof gate for `@a2a-js/sdk`, and the matching c
   trust-extension checks are not `ok`, alongside its existing proof enforcement.
 - `src/trust-extension.ts` — the `https://cheqd.io/a2a/ext/trust/v1` extension's per-DID checks
   (spec §5.2 steps 5-7: reciprocal `alsoKnownAs` linkage, DLR manifest resolution, status),
-  composed from `@cheqd/agent-identity`'s building blocks, TTL-cached per DID (spec §5.5: never
+  composed from `@cheqd/agent-toolkit`'s building blocks, TTL-cached per DID (spec §5.5: never
   per call) via `createTrustExtensionCache`. Pass its result as `withAgentIdentity`'s third
   argument to wire it into the gate; see `smoke-test-trust-extension.mjs` for both outcomes
   (accepted when checks pass, rejected with the executor never running when they don't) and
@@ -35,7 +35,7 @@ A2A binding: a request/response proof gate for `@a2a-js/sdk`, and the matching c
   `canonicalizeAgentCard` payload, in the same form, and `test/agent-card-signature.test.mjs`
   shows both paths produce byte-identical Ed25519 signatures that the SDK's
   `verifyAgentCardSignature` accepts. Verification is the SDK's `verifyAgentCardSignature` with
-  `@cheqd/agent-identity`'s `createRetrievePublicKey` (pass `expectedDid`), whose
+  `@cheqd/agent-toolkit`'s `createRetrievePublicKey` (pass `expectedDid`), whose
   `createDidCheqdResolver` returns a deactivated DID flagged `deactivated`, whose keys are refused (`did_deactivated`). This is the only agent-card implementation:
   the equivalent helpers in the `cheqd/credo-ts` fork's `packages/cheqd/src/agent-id/` were moved
   here and removed from there.
@@ -66,14 +66,14 @@ than inventing a gRPC-specific covered-form definition or binding to raw protobu
 
 ## Trust extension, DLR policy and replay cache: wired, opt-in
 
-`src/trust-extension.ts` composes `@cheqd/agent-identity`'s reciprocal-linkage, DLR-manifest and
+`src/trust-extension.ts` composes `@cheqd/agent-toolkit`'s reciprocal-linkage, DLR-manifest and
 status-check building blocks into one gate-ready check, and `withAgentIdentity`'s optional third
 argument wires it into enforcement (see above). It is opt-in, not a default: the trust extension
 itself is optional per the Agent Card (spec §5.1), so `withAgentIdentity` runs exactly as before
 when no `TrustExtensionGate` is passed. `sample/run.mjs` demonstrates both the module on its own
 and wired into a real gate; `smoke-test-trust-extension.mjs` is the gate-level proof.
 
-A persistent (file-backed) replay cache (`FileNonceCacheProvider`, in `@cheqd/agent-identity`)
+A persistent (file-backed) replay cache (`FileNonceCacheProvider`, in `@cheqd/agent-toolkit`)
 is likewise opt-in via `consumeNonceIfFresh` — `sample/run.mjs` uses it in place of
 `@kya-os/mcp`'s dev-only `InMemoryNonceCache`/`MemoryNonceCacheProvider` for all three transports.
 

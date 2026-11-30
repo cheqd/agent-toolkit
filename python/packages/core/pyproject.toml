@@ -1,10 +1,10 @@
 [tool.poetry]
-name = "cheqd-agent-identity"
+name = "cheqd-agent-toolkit"
 version = "0.2.0b0"
-description = "DRAFT — shared identity core. Early exploration, not reviewed or stable. Python port of @cheqd/agent-identity."
+description = "DRAFT — shared identity core. Early exploration, not reviewed or stable. Python port of @cheqd/agent-toolkit."
 authors = []
 license = "Apache-2.0"
-packages = [{ include = "cheqd_agent_identity", from = "src" }]
+packages = [{ include = "cheqd_agent_toolkit", from = "src" }]
 
 [tool.poetry.dependencies]
 python = "^3.12"

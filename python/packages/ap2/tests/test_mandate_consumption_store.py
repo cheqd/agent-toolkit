@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from cheqd_agent_identity_ap2.mandate_consumption_store import create_mandate_consumption_store
+from cheqd_agent_toolkit_ap2.mandate_consumption_store import create_mandate_consumption_store
 
 
 def _context_path_for(directory, mandate_id: str) -> Path:

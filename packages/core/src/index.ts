@@ -1,5 +1,5 @@
 /**
- * @cheqd/agent-identity — Shared identity core: DID resolution, reciprocal did:web <-> did:cheqd linkage, DID-Linked Resource policy, credential status and key resolution.
+ * @cheqd/agent-toolkit — Shared identity core: DID resolution, reciprocal did:web <-> did:cheqd linkage, DID-Linked Resource policy, credential status and key resolution.
  *
  * DRAFT — early exploration, not reviewed or stable. The public API may change completely.
  * Do not depend on this package. See the repository README for how the packages relate.

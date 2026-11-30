@@ -402,9 +402,9 @@ files = [
 ]
 
 [[package]]
-name = "cheqd-agent-identity"
-version = "0.0.0"
-description = "DRAFT — shared identity core. Early exploration, not reviewed or stable. Python port of @cheqd/agent-identity."
+name = "cheqd-agent-toolkit"
+version = "0.2.0b0"
+description = "DRAFT — shared identity core. Early exploration, not reviewed or stable. Python port of @cheqd/agent-toolkit."
 optional = false
 python-versions = "^3.12"
 groups = ["main"]
@@ -1290,4 +1290,4 @@ dev = ["pytest", "setuptools"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.12"
-content-hash = "5a0a02a99217c546a53518a3c5f8fb892258bb2d7778860b0c05c19883fa3a2e"
+content-hash = "2613b26e7ad421be26ceed4ccc6a67fe0ecfa72732abdcf952bd2ebc9b76823e"

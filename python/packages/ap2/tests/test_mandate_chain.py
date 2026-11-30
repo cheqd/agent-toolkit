@@ -5,7 +5,7 @@
 import base64
 import json
 
-from cheqd_agent_identity_ap2.mandate_chain import CheckoutMandateChain, PaymentMandateChain, sha256_base64url
+from cheqd_agent_toolkit_ap2.mandate_chain import CheckoutMandateChain, PaymentMandateChain, sha256_base64url
 
 MERCHANT = {"id": "m1", "name": "Acme", "website": "https://acme.example"}
 INSTRUMENT = {"id": "card-1", "type": "card"}

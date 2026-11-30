@@ -146,9 +146,9 @@ files = [
 pycparser = {version = "*", markers = "implementation_name != \"PyPy\""}
 
 [[package]]
-name = "cheqd-agent-identity"
-version = "0.0.0"
-description = "DRAFT — shared identity core. Early exploration, not reviewed or stable. Python port of @cheqd/agent-identity."
+name = "cheqd-agent-toolkit"
+version = "0.2.0b0"
+description = "DRAFT — shared identity core. Early exploration, not reviewed or stable. Python port of @cheqd/agent-toolkit."
 optional = false
 python-versions = "^3.12"
 groups = ["main"]
@@ -609,4 +609,4 @@ markers = {dev = "python_version == \"3.12\""}
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.12"
-content-hash = "1b2033b8995b14c1821a3b8bda4dada527b07effb33313b33fdd8ec56f593199"
+content-hash = "bb5559d4dd703268c884516637202ee72ed652890af82fd60feb4d0f18c8ef38"

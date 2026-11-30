@@ -1,14 +1,14 @@
 [tool.poetry]
-name = "cheqd-agent-identity-ap2"
+name = "cheqd-agent-toolkit-ap2"
 version = "0.2.0b0"
 description = "DRAFT — AP2 binding: open mandate chain verification, cnf key continuity, secondary payment keys. Python port."
 authors = []
 license = "Apache-2.0"
-packages = [{ include = "cheqd_agent_identity_ap2", from = "src" }]
+packages = [{ include = "cheqd_agent_toolkit_ap2", from = "src" }]
 
 [tool.poetry.dependencies]
 python = "^3.12"
-cheqd-agent-identity = { path = "../core", develop = true }
+cheqd-agent-toolkit = { path = "../core", develop = true }
 sd-jwt = "^0.10.4"
 jwcrypto = "^1.6.1"
 rfc8785 = "^0.1.4"
