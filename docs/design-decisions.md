@@ -2,7 +2,7 @@
 
 > **DRAFT.** This covers the TypeScript implementation of cheqd's A2A trust-binding spec and
 > its AP2 (Agent Payments Protocol) extension, across `packages/core`, `packages/a2a` and
-> `packages/ap2`. Every package is pre-release (`private: true`); nothing here has shipped.
+> `packages/ap2`. Every package is pre-release: the TypeScript packages are on npm as betas.
 > Written for an external architect reviewing code quality and key design decisions before the
 > PR stack (`#16` → `#17` → `#18` → `#20` → `#21`) merges.
 
