@@ -55,7 +55,7 @@ const handler = withAgentIdentity(new DefaultRequestHandler(agentCard('http://x'
   serverDid: SERVER_DID,
   serverKid: server.kid,
   privateKey: server.cryptoKey,
-  publicKey: server.priv.d,
+  publicKey: server.pub.x,
   cryptoProvider: new NodeCryptoProvider(),
 });
 

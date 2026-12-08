@@ -61,7 +61,7 @@ const userBuilder = createVerifyingGrpcUserBuilder({ resolveKey, resolveDidKeys,
 // an unauthenticated user rather than throwing, so the typed-error mapping happens in the
 // wrapper's enforce(), which already throws ExtensionSupportRequiredError/RequestMalformedError.
 const handler = withAgentIdentity(new DefaultRequestHandler(agentCard('x'), store, executor), {
-  serverDid: SERVER_DID, serverKid: server.kid, privateKey: server.cryptoKey, publicKey: server.priv.d, cryptoProvider: new NodeCryptoProvider(),
+  serverDid: SERVER_DID, serverKid: server.kid, privateKey: server.cryptoKey, publicKey: server.pub.x, cryptoProvider: new NodeCryptoProvider(),
 });
 
 const server_ = new grpc.Server();

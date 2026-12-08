@@ -41,7 +41,7 @@ const executor = { async execute(ctx, bus) {
 const store = new InMemoryTaskStore();
 const userBuilder = createVerifyingUserBuilder({ resolveKey, resolveDidKeys, expectedAudience: SERVER_DID, consumeNonceIfFresh: nonceCache.consume });
 const handler = withAgentIdentity(new DefaultRequestHandler(agentCard, store, executor), {
-  serverDid: SERVER_DID, serverKid: server.kid, privateKey: server.cryptoKey, publicKey: server.priv.d, cryptoProvider: new NodeCryptoProvider(),
+  serverDid: SERVER_DID, serverKid: server.kid, privateKey: server.cryptoKey, publicKey: server.pub.x, cryptoProvider: new NodeCryptoProvider(),
 });
 
 const app = express();
