@@ -101,7 +101,7 @@ section('JSON-RPC transport');
 	const store = new InMemoryTaskStore();
 	const userBuilder = createVerifyingUserBuilder({ resolveKey, resolveDidKeys, expectedAudience: SERVER_DID, consumeNonceIfFresh: nonceCache.consume.bind(nonceCache) });
 	const handler = withAgentIdentity(new DefaultRequestHandler(agentCard('http://x'), store, executor), {
-		serverDid: SERVER_DID, serverKid: server.kid, privateKey: server.cryptoKey, publicKey: server.priv.d, cryptoProvider: new NodeCryptoProvider(),
+		serverDid: SERVER_DID, serverKid: server.kid, privateKey: server.cryptoKey, publicKey: server.pub.x, cryptoProvider: new NodeCryptoProvider(),
 	});
 	const app = express();
 	app.use(express.json());
@@ -136,7 +136,7 @@ section('REST transport');
 	const nonceCache = makeNonceCache();
 	const userBuilder = createVerifyingUserBuilder({ resolveKey, resolveDidKeys, expectedAudience: SERVER_DID, consumeNonceIfFresh: nonceCache.consume.bind(nonceCache) });
 	const handler = withAgentIdentity(new DefaultRequestHandler(agentCard, store, executor), {
-		serverDid: SERVER_DID, serverKid: server.kid, privateKey: server.cryptoKey, publicKey: server.priv.d, cryptoProvider: new NodeCryptoProvider(),
+		serverDid: SERVER_DID, serverKid: server.kid, privateKey: server.cryptoKey, publicKey: server.pub.x, cryptoProvider: new NodeCryptoProvider(),
 	});
 	const app = express();
 	app.use(express.json());
@@ -169,7 +169,7 @@ section('gRPC transport');
 	const nonceCache = makeNonceCache();
 	const userBuilder = createVerifyingGrpcUserBuilder({ resolveKey, resolveDidKeys, expectedAudience: SERVER_DID, consumeNonceIfFresh: nonceCache.consume.bind(nonceCache) });
 	const handler = withAgentIdentity(new DefaultRequestHandler(agentCard('x'), store, executor), {
-		serverDid: SERVER_DID, serverKid: server.kid, privateKey: server.cryptoKey, publicKey: server.priv.d, cryptoProvider: new NodeCryptoProvider(),
+		serverDid: SERVER_DID, serverKid: server.kid, privateKey: server.cryptoKey, publicKey: server.pub.x, cryptoProvider: new NodeCryptoProvider(),
 	});
 	const srv = new grpc.Server();
 	srv.addService(A2AService, grpcService({ requestHandler: handler, userBuilder: (call) => userBuilder(call) }));

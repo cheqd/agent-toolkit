@@ -56,7 +56,7 @@ async function run(trustExtensionOk) {
   const trustExtension = { cache: createTrustExtensionCache(deps), activation: { statusCheck: 'required' } };
   const handler = withAgentIdentity(
     new DefaultRequestHandler(agentCard('http://x'), store, executor),
-    { serverDid: SERVER_DID, serverKid: server.kid, privateKey: server.cryptoKey, publicKey: server.priv.d, cryptoProvider: new NodeCryptoProvider() },
+    { serverDid: SERVER_DID, serverKid: server.kid, privateKey: server.cryptoKey, publicKey: server.pub.x, cryptoProvider: new NodeCryptoProvider() },
     trustExtension,
   );
   const app = express();
