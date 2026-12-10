@@ -4,7 +4,7 @@
  * cheqd signs a `BitstringStatusListCredential` before `encodedList` is attached, and updates never
  * re-sign it, so the issuer's proof does not cover the bits. Integrity comes from the ledger
  * instead: the list is a DID-Linked Resource written into the issuer's own collection. This module
- * reads the latest version from resolvers the verifier chose, checks the resolver's checksum
+ * reads the latest version (each update is a new version of the resource) from resolvers the verifier chose, checks the resolver's checksum
  * against the bytes it returned, and refuses anything it cannot prove. It never trusts a URL
  * supplied by a credential, only the DID inside it.
  *
@@ -15,7 +15,9 @@
  * Fail-closed: every unreadable, stale, inconsistent or unsupported case returns `ok: false`.
  * A result never says "not revoked" unless a bit was actually read.
  *
- * Supported: unencrypted lists with one bit per entry (`statusSize` 1). cheqd's default of two bits
+ * Supported: unencrypted lists with one bit per entry (`statusSize` 1), stored either in cheqd's envelope
+ * (`{ bitstringStatusListCredential, metadata }`) or as the `BitstringStatusListCredential` itself, as a list signed
+ * whole is (Studio's KYA-OS delegation lists). cheqd's default of two bits
  * per entry is rejected, because the bit order inside a multi-bit value is not specified well
  * enough to read safely, and KYA-OS reads one bit per entry.
  *
@@ -191,14 +193,20 @@ async function checkOne(
 
   const content = isRecord(meta) ? meta['contentMetadata'] : undefined;
   const linked = isRecord(content) ? content['linkedResourceMetadata'] : undefined;
-  if (!Array.isArray(linked) || linked.length !== 1) fail('ambiguous_or_missing_resource');
-  const resource = linked[0];
-  if (!isRecord(resource)) fail('malformed_metadata');
-  if (resource['resourceCollectionId'] !== ref.collectionId) fail('collection_mismatch');
-  if (resource['resourceType'] !== LEDGER_LIST_RESOURCE_TYPE || resource['resourceName'] !== ref.resourceName) {
-    fail('resource_mismatch');
+  // With `resourceMetadata=true` the resolver lists every version of the named resource, newest first, so a list
+  // updated once has two entries. Every entry must be this list; the one with no next version is the latest.
+  if (!Array.isArray(linked) || linked.length === 0) fail('ambiguous_or_missing_resource');
+  for (const version of linked) {
+    if (!isRecord(version)) fail('malformed_metadata');
+    if (version['resourceCollectionId'] !== ref.collectionId) fail('collection_mismatch');
+    if (version['resourceType'] !== LEDGER_LIST_RESOURCE_TYPE || version['resourceName'] !== ref.resourceName) {
+      fail('resource_mismatch');
+    }
   }
-  if (resource['nextVersionId'] !== null && resource['nextVersionId'] !== undefined) fail('not_latest_version');
+  const latest = (linked as Json[]).filter((version) => version['nextVersionId'] === null || version['nextVersionId'] === undefined);
+  if (latest.length === 0) fail('not_latest_version');
+  if (latest.length !== 1) fail('ambiguous_or_missing_resource');
+  const resource = latest[0] as Json;
   const resourceId = resource['resourceId'];
   const checksum = resource['checksum'];
   const resourceVersion = resource['resourceVersion'];
@@ -213,11 +221,14 @@ async function checkOne(
   const digest = await options.primitives.sha256Hex(dataResponse.body);
   if (digest.toLowerCase() !== checksum.toLowerCase()) fail('checksum_mismatch');
 
-  // 3. The record and the credential inside it.
+  // 3. The record and the credential inside it: cheqd's envelope `{ bitstringStatusListCredential, metadata }`, or the
+  // credential itself as the resource (a list signed whole, such as Studio's KYA-OS delegation lists).
   const record = parseJson(dataResponse.body, options.primitives);
   if (!isRecord(record)) fail('malformed_resource');
-  const metadata = record['metadata'];
-  const credential = record['bitstringStatusListCredential'];
+  const enveloped = 'bitstringStatusListCredential' in record;
+  if (!enveloped && !includes(record['type'], LEDGER_LIST_RESOURCE_TYPE)) fail('malformed_resource');
+  const metadata = enveloped ? record['metadata'] : {};
+  const credential = enveloped ? record['bitstringStatusListCredential'] : record;
   if (!isRecord(credential) || !isRecord(metadata)) fail('malformed_resource');
   if (metadata['encrypted'] === true) fail('encrypted_list_unsupported');
   if (!includes(credential['type'], LEDGER_LIST_RESOURCE_TYPE)) fail('not_a_status_list');
