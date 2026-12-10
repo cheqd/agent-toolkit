@@ -131,6 +131,70 @@ test('an older version (a newer one exists) is rejected', async () => {
   rejected(await check(world({ linked: { nextVersionId: 'ffffffff-ffff-ffff-ffff-ffffffffffff' } })), 'not_latest_version');
 });
 
+test('a list updated since it was created is read at its latest version', async () => {
+  const w = world({ setBits: [41260] });
+  const [latest] = w.meta.contentMetadata.linkedResourceMetadata;
+  const first = { ...latest, resourceId: 'eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee', checksum: 'a'.repeat(64), nextVersionId: latest.resourceId };
+  latest.previousVersionId = first.resourceId;
+  // Newest first, as the resolver lists every version
+  w.meta.contentMetadata.linkedResourceMetadata = [latest, first];
+  const seen = [];
+  const result = await verifyLedgerAnchoredStatus(ENTRY, DID, { resolvers: [BASE], fetch: fetchFor({ [BASE]: w }, seen), primitives, now: () => NOW });
+  assert.equal(result.ok, true);
+  assert.equal(result.revoked, true);
+  assert.equal(result.resourceId, RESOURCE_ID);
+  assert.ok(seen.every((url) => !url.includes(first.resourceId)));
+});
+
+test('versions that are not all this list, or with two latest, are rejected', async () => {
+  const w = world();
+  const [latest] = w.meta.contentMetadata.linkedResourceMetadata;
+  const other = { ...latest, resourceId: 'eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee', nextVersionId: latest.resourceId };
+  w.meta.contentMetadata.linkedResourceMetadata = [latest, { ...other, resourceName: 'another-list' }];
+  rejected(await check(w), 'resource_mismatch');
+  w.meta.contentMetadata.linkedResourceMetadata = [latest, { ...other, resourceCollectionId: 'ffffffff-ffff-ffff-ffff-ffffffffffff' }];
+  rejected(await check(w), 'collection_mismatch');
+  w.meta.contentMetadata.linkedResourceMetadata = [latest, { ...other, nextVersionId: null }];
+  rejected(await check(w), 'ambiguous_or_missing_resource');
+  w.meta.contentMetadata.linkedResourceMetadata = [{ ...latest, nextVersionId: other.resourceId }, other];
+  rejected(await check(w), 'not_latest_version');
+});
+
+/** A list signed whole and stored as the resource itself, with no envelope (as Studio's delegation lists are). */
+function bareWorld(credentialChange = {}, setBits = []) {
+  const credential = {
+    '@context': ['https://www.w3.org/ns/credentials/v2'],
+    id: ENTRY.statusListCredential.split('#')[0],
+    type: ['VerifiableCredential', 'BitstringStatusListCredential'],
+    issuer: DID,
+    validFrom: '2026-10-01T00:00:00Z',
+    credentialSubject: {
+      id: `${ENTRY.statusListCredential.split('#')[0]}#list`,
+      type: 'BitstringStatusList',
+      statusPurpose: 'revocation',
+      encodedList: `u${encodeList(131072, setBits)}`,
+    },
+    proof: { type: 'DataIntegrityProof', cryptosuite: 'eddsa-jcs-2022', proofValue: 'z' },
+    ...credentialChange,
+  };
+  const bytes = Buffer.from(JSON.stringify(credential));
+  return { meta: world({ checksum: createHash('sha256').update(bytes).digest('hex') }).meta, bytes };
+}
+
+test('a list stored as the credential itself, without the envelope, is read', async () => {
+  const set = await check(bareWorld({}, [41260]));
+  assert.equal(set.ok, true);
+  assert.equal(set.revoked, true);
+  const clear = await check(bareWorld({}, [41259]));
+  assert.equal(clear.ok && clear.revoked, false);
+});
+
+test('a bare resource is held to the same checks as an enveloped one', async () => {
+  rejected(await check(bareWorld({ type: ['VerifiableCredential'] })), 'malformed_resource');
+  rejected(await check(bareWorld({ issuer: 'did:cheqd:testnet:ffffffff-ffff-ffff-ffff-ffffffffffff' })), 'issuer_mismatch');
+  rejected(await check(bareWorld({ validUntil: '2026-10-02T00:00:00Z' })), 'list_expired');
+});
+
 test('a stale resolver reply is rejected', async () => {
   rejected(await check(world({ retrievedAt: NOW - 10 * 60_000 })), 'resolver_stale');
 });
